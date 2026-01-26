@@ -175,6 +175,77 @@ body {
     color: #666;
     animation: fadeIn 1.5s ease forwards;
 }
+/* ===== MODO OSCURO ===== */
+body.dark-mode {
+    background-color: #0f1f22;
+    color: #ffffff;
+}
+
+/* Secciones */
+body.dark-mode .seccion {
+    background: #162b2f;
+}
+
+/* Texto general */
+body.dark-mode p,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode strong,
+body.dark-mode span {
+    color: #ffffff;
+}
+
+/* Footer */
+body.dark-mode .footer {
+    color: #bbbbbb;
+}
+
+/* Info contacto */
+body.dark-mode .info-contacto p {
+    color: #ffffff;
+}
+/* ===== CHECKBOX LEGAL ===== */
+.checkbox-legal {
+  margin: 15px 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.checkbox-legal label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-legal input[type="checkbox"] {
+  margin-top: 3px;
+}
+
+.checkbox-legal a {
+  color: #00a1b3;
+  text-decoration: underline;
+}
+
+.checkbox-legal a:hover {
+  color: #00574C;
+}
+
+/* ===== MODO OSCURO ===== */
+body.dark-mode .checkbox-legal {
+  color: #ffffff;
+}
+
+body.dark-mode .checkbox-legal a {
+  color: #7fdce5;
+}
+
+body.dark-mode .checkbox-legal a:hover {
+  color: #00a1b3;
+}
+
 </style>
 </head>
 
@@ -213,7 +284,16 @@ body {
                 <input type="text" id="nombre" placeholder="Nombre" required>
                 <input type="email" id="email" placeholder="Correo electrónico" required>
                 <textarea id="mensaje" rows="5" placeholder="Mensaje" required></textarea>
-                <button type="submit" id="btn-enviar">Enviar mensaje</button>
+                <div class="checkbox-legal">
+  <label>
+    <input type="checkbox" id="acepto-privacidad" required>
+    He leído y acepto la
+    <a href="http://localhost/wordpress/index.php/politica-privacidad/" target="_blank">
+      Política de Privacidad
+    </a>
+  </label>
+</div>
+<button type="submit" id="btn-enviar">Enviar mensaje</button>
             </form>
             <p id="respuesta-formulario"></p>
         </div>
@@ -278,6 +358,19 @@ document.addEventListener("DOMContentLoaded", () => {
     textosScroll.forEach(el => observer.observe(el));
 
 });
+const checkboxPrivacidad = document.getElementById("acepto-privacidad");
+
+form.addEventListener("submit", (e) => {
+  if (!checkboxPrivacidad.checked) {
+    e.preventDefault();
+    mostrarMensaje(
+      "Debes aceptar la Política de Privacidad para enviar el formulario.",
+      false
+    );
+    return;
+  }
+});
+
 </script>
 
 </body>
