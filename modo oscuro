@@ -1,0 +1,46 @@
+/* Transición suave */
+body {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Modo oscuro */
+body.dark-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* Ajustes comunes para textos */
+body.dark-mode p,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: #ffffff;
+}
+
+/* Botón */
+#darkModeBtn {
+  padding: 12px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #333;
+  color: #fff;
+}
+
+#darkModeBtn:hover {
+  background: #555;
+}
+/* Forzar textos visibles en modo oscuro */
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode a,
+body.dark-mode li,
+body.dark-mode strong,
+body.dark-mode em,
+body.dark-mode div {
+  color: #ffffff !important;
+}
